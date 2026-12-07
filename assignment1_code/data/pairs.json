@@ -1,0 +1,17 @@
+[
+  {
+    "pair_id": "attention",
+    "paper_a": {"title": "Attention is not Explanation", "authors": "Sarthak Jain, Byron C. Wallace", "year": 2019, "pdf": "attention1.pdf", "text_file": "data/attention/paper_a.txt", "text_section": "abstract"},
+    "paper_b": {"title": "Attention is not not Explanation", "authors": "Sarah Wiegreffe, Yuval Pinter", "year": 2019, "pdf": "attention2.pdf", "text_file": "data/attention/paper_b.txt", "text_section": "abstract"}
+  },
+  {
+    "pair_id": "debt",
+    "paper_a": {"title": "Growth in a Time of Debt (NBER Working Paper 15639)", "authors": "Carmen M. Reinhart, Kenneth S. Rogoff", "year": 2010, "pdf": "debt1.pdf", "text_file": "data/debt/paper_a.txt", "text_section": "abstract"},
+    "paper_b": {"title": "Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff", "authors": "Thomas Herndon, Michael Ash, Robert Pollin", "year": 2014, "pdf": "debt2.pdf", "text_file": "data/debt/paper_b.txt", "text_section": "abstract"}
+  },
+  {
+    "pair_id": "poses",
+    "paper_a": {"title": "Power Posing: Brief Nonverbal Displays Affect Neuroendocrine Levels and Risk Tolerance", "authors": "Dana R. Carney, Amy J.C. Cuddy, Andy J. Yap", "year": 2010, "pdf": "poses1.pdf", "text_file": "data/poses/paper_a.txt", "text_section": "abstract"},
+    "paper_b": {"title": "Assessing the Robustness of Power Posing: No Effect on Hormones and Risk Tolerance in a Large Sample of Men and Women", "authors": "Eva Ranehill, Anna Dreber, Magnus Johannesson, Susanne Leiberg, Sunhae Sul, Roberto A. Weber", "year": 2015, "pdf": "poses2.pdf", "text_file": "data/poses/paper_b.txt", "text_section": "opening paragraphs (the commentary has no abstract)"}
+  }
+]

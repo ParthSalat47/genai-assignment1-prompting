@@ -1,0 +1,21 @@
+{
+  "pair_id": "pair1",
+  "domain": "computer science (natural language processing / explainable AI)",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "doi_or_url": "https://doi.org/10.18653/v1/N19-1357"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "doi_or_url": "https://doi.org/10.18653/v1/D19-1002"
+  },
+  "conflicting_claim": "Attention weights in RNN-based NLP classifiers do not provide meaningful explanations of model predictions",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 4.1, Table 2 and Figure 2: Kendall tau correlations between attention weights and gradient / leave-one-out feature importance are generally weak. Section 4.2.2, Figures 7-8: per-instance adversarial search finds attention distributions with high JSD (close to the 0.69 upper bound) from the original that leave the prediction essentially unchanged, even when the original attention is peaky. Abstract and Section 6 conclude that standard attention modules do not provide meaningful explanations.",
+  "evidence_b": "Section 3.2, Table 2: a frozen uniform-attention baseline performs about as well as learned attention on AG News, 20 Newsgroups (and borderline SST), so these are invalid test cases. Section 3.3, Figure 3: models trained with different random seeds already produce large attention variance, a baseline Jain and Wallace did not control for. Section 3.4, Table 3: attention weights from a trained LSTM improve a non-contextual MLP over uniform and self-learned weights, while adversarial weights fail as guides. Section 4, Figure 5 and Table 4: a model-consistent adversary trained across the whole dataset is much harder to obtain than the per-instance adversary, which Figure 5 shows is a considerable exaggeration of manipulability.",
+  "explanation": "Paper B does not dispute Paper A's measurements but argues they do not support the conclusion. A's adversarial attention is found per instance, freely, without retraining the model, and is not compared to normal seed-to-seed variance; it also uses datasets where attention isn't needed. Under more controlled tests (uniform baseline, seed variance, diagnostic MLP, a trained end-to-end adversary), attention carries real token-importance information. B also argues the answer depends on the definition of 'explanation' (plausible vs. faithful), so A's claim does not hold in general."
+}

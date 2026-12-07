@@ -1,0 +1,64 @@
+=== SYSTEM ===
+You are a careful scientific reviewer. You compare two research papers and identify the main point on which they disagree. Base your answer only on the texts you are given. Answer with a single JSON object and nothing else.
+
+=== USER ===
+Your task is to identify the main scientific conflict between two papers, Paper A and Paper B.
+
+Conflict types:
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+
+Return a JSON object with exactly these fields:
+- "conflicting_claim": one sentence stating the main claim on which the papers disagree.
+- "conflict_type": exactly one of: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information
+- "explanation": two to four sentences explaining the disagreement.
+
+Here are worked examples (the example papers are invented for illustration):
+
+<example_1>
+<paper_a>
+In a randomized trial of 2,400 adults aged 70 and older, daily vitamin D supplementation (2,000 IU) reduced the rate of hip fractures by 31% over three years compared with placebo. We conclude that vitamin D supplementation prevents fractures.
+</paper_a>
+
+<paper_b>
+We randomized 25,000 healthy adults aged 50 and older to vitamin D (2,000 IU/day) or placebo for five years. Supplementation did not significantly lower fracture incidence (hazard ratio 0.98). Routine vitamin D supplementation is not supported for fracture prevention in the general population.
+</paper_b>
+<answer>
+{
+  "conflicting_claim": "Vitamin D supplementation reduces the risk of fractures.",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper A finds a large reduction in fractures, while Paper B finds no effect. However, Paper A studies adults aged 70 and older, and Paper B studies a healthier, younger general population aged 50 and older. The disagreement is therefore likely due to the different populations rather than a direct contradiction about the same group."
+}
+</answer>
+</example_1>
+
+<example_2>
+<paper_a>
+Using a cross-country panel of 60 economies, we estimate that a one percentage point increase in broadband penetration raises annual GDP growth by 0.25 percentage points.
+</paper_a>
+
+<paper_b>
+Re-estimating the growth effect of broadband with firm-level data and instrumental variables, we find a positive but much smaller effect: about 0.03 percentage points of GDP growth per point of broadband penetration.
+</paper_b>
+<answer>
+{
+  "conflicting_claim": "How much broadband penetration increases GDP growth.",
+  "conflict_type": "effect_size_disagreement",
+  "explanation": "Both papers find that broadband raises growth, so the direction of the effect agrees. Paper A estimates an effect roughly eight times larger than Paper B. Paper B's instrumental-variable approach with firm-level data suggests Paper A's cross-country estimate may be inflated by confounding."
+}
+</answer>
+</example_2>
+
+Now do the same for the following pair.
+
+<paper_a>
+Attention mechanisms have seen wide adoption in neural NLP models. In addition to improving predictive performance, these are often touted as affording transparency: models equipped with attention provide a distribution over attended-to input units, and this is often presented (at least implicitly) as communicating the relative importance of inputs. However, it is unclear what relationship exists between attention weights and model outputs. In this work we perform extensive experiments across a variety of NLP tasks that aim to assess the degree to which attention weights provide meaningful "explanations" for predictions. We find that they largely do not. For example, learned attention weights are frequently uncorrelated with gradient-based measures of feature importance, and one can identify very different attention distributions that nonetheless yield equivalent predictions. Our findings show that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Code to reproduce all experiments is available at https://github.com/successar/AttentionExplanation.
+</paper_a>
+
+<paper_b>
+Attention mechanisms play a central role in NLP systems, especially within recurrent neural network (RNN) models. Recently, there has been increasing interest in whether or not the intermediate representations offered by these modules may be used to explain the reasoning for a model's prediction, and consequently reach insights regarding the model's decision-making process. A recent paper claims that 'Attention is not Explanation' (Jain and Wallace, 2019). We challenge many of the assumptions underlying this work, arguing that such a claim depends on one's definition of explanation, and that testing it needs to take into account all elements of the model. We propose four alternative tests to determine when/whether attention can be used as explanation: a simple uniform-weights baseline; a variance calibration based on multiple random seed runs; a diagnostic framework using frozen weights from pretrained models; and an end-to-end adversarial attention training protocol. Each allows for meaningful interpretation of attention mechanisms in RNN models. We show that even when reliable adversarial distributions can be found, they don't perform well on the simple diagnostic, indicating that prior work does not disprove the usefulness of attention mechanisms for explainability.
+</paper_b>

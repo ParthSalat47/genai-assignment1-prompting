@@ -1,0 +1,21 @@
+{
+  "pair_id": "pair3",
+  "domain": "psychology (social psychology / psychoneuroendocrinology)",
+  "paper_a": {
+    "title": "Power Posing: Brief Nonverbal Displays Affect Neuroendocrine Levels and Risk Tolerance",
+    "authors": "Dana R. Carney, Amy J. C. Cuddy, Andy J. Yap",
+    "year": 2010,
+    "doi_or_url": "https://doi.org/10.1177/0956797610383437"
+  },
+  "paper_b": {
+    "title": "Assessing the Robustness of Power Posing: No Effect on Hormones and Risk Tolerance in a Large Sample of Men and Women",
+    "authors": "Eva Ranehill, Anna Dreber, Magnus Johannesson, Susanne Leiberg, Sunhae Sul, Roberto A. Weber",
+    "year": 2015,
+    "doi_or_url": "https://doi.org/10.1177/0956797614553946"
+  },
+  "conflicting_claim": "Holding high-power poses for a short time raises testosterone, lowers cortisol and increases financial risk taking",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Results section, Figures 3-4 (N = 42): compared with low-power poses, high-power poses increased testosterone, F(1, 39) = 4.29, p < .05, and decreased cortisol, F(1, 38) = 7.45, p < .02; 86.36% of high-power posers took the gamble vs. 60% of low-power posers, chi2(1, N = 42) = 3.86, p < .05; self-reported feelings of power were also higher, F(1, 41) = 9.53, p < .01.",
+  "evidence_b": "Method: conceptual replication with N = 200 (over 95% power to detect the original effect size), experimenter blind to condition. Results section, Figure 1: no significant effect on risk taking in the gain domain (t(198) = -1.245, p = .215), testosterone change (t(196) = -1.405, p = .162) or cortisol change (t(196) = -1.101, p = .272), and no effect on two added behavioral tasks; only self-reported feelings of power replicated (t(193) = 2.399, p = .017, d = 0.344).",
+  "explanation": "With about five times the sample and a blinded experimenter, Paper B found no effect of power posing on hormones or risk taking, only on how powerful people said they felt. This suggests the original hormonal and behavioral effects from a small sample were likely false positives. The protocols differed somewhat (3-min vs. 1-min poses, computer instructions instead of manual posing, no cover story), but B's comfort-based reanalysis did not change the null result (Discussion)."
+}

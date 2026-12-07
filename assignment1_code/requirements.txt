@@ -1,0 +1,2 @@
+openai>=1.0       # xAI (Grok) and other OpenAI-compatible APIs
+anthropic>=2.17   # only needed for --backend anthropic

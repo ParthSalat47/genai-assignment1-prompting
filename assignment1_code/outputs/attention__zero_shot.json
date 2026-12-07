@@ -1,0 +1,46 @@
+{
+  "pair_id": "attention",
+  "strategy": "zero_shot",
+  "backend": "xai",
+  "model": "grok-4.7",
+  "timestamp": "2026-12-07T14:53:55+00:00",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "pdf": "attention1.pdf",
+    "text_file": "data/attention/paper_a.txt",
+    "text_section": "abstract"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "pdf": "attention2.pdf",
+    "text_file": "data/attention/paper_b.txt",
+    "text_section": "abstract"
+  },
+  "output": {
+    "conflicting_claim": "Standard attention weights do not provide meaningful explanations of NLP model predictions.",
+    "conflict_type": "definition_scope_mismatch",
+    "explanation": "Paper A concludes that attention is not explanatory because weights are often uncorrelated with gradient-based importance and because very different attention distributions can yield the same predictions. Paper B argues that this claim depends on how explanation is defined and on tests that do not evaluate attention in the context of the full model. Using alternative criteria, including a uniform-weights baseline, seed-variance calibration, frozen pretrained weights, and end-to-end adversarial training, Paper B finds that adversarial attentions fail a simple diagnostic and therefore that Paper A does not disprove attention's usefulness for explainability."
+  },
+  "full_answer": {
+    "conflicting_claim": "Standard attention weights do not provide meaningful explanations of NLP model predictions.",
+    "conflict_type": "definition_scope_mismatch",
+    "explanation": "Paper A concludes that attention is not explanatory because weights are often uncorrelated with gradient-based importance and because very different attention distributions can yield the same predictions. Paper B argues that this claim depends on how explanation is defined and on tests that do not evaluate attention in the context of the full model. Using alternative criteria, including a uniform-weights baseline, seed-variance calibration, frozen pretrained weights, and end-to-end adversarial training, Paper B finds that adversarial attentions fail a simple diagnostic and therefore that Paper A does not disprove attention's usefulness for explainability."
+  },
+  "validation_problems": [],
+  "error": null,
+  "meta": {
+    "model": "grok-4.7",
+    "stop_reason": "stop",
+    "input_tokens": 2038,
+    "output_tokens": 151
+  },
+  "prompt": {
+    "system": "You are a careful scientific reviewer. You compare two research papers and identify the main point on which they disagree. Base your answer only on the texts you are given. Answer with a single JSON object and nothing else.",
+    "user": "Below are texts from two research papers, Paper A and Paper B.\n\n<paper_a>\nAttention mechanisms have seen wide adoption in neural NLP models. In addition to improving predictive performance, these are often touted as affording transparency: models equipped with attention provide a distribution over attended-to input units, and this is often presented (at least implicitly) as communicating the relative importance of inputs. However, it is unclear what relationship exists between attention weights and model outputs. In this work we perform extensive experiments across a variety of NLP tasks that aim to assess the degree to which attention weights provide meaningful \"explanations\" for predictions. We find that they largely do not. For example, learned attention weights are frequently uncorrelated with gradient-based measures of feature importance, and one can identify very different attention distributions that nonetheless yield equivalent predictions. Our findings show that standard attention modules do not provide meaningful explanations and should not be treated as though they do. Code to reproduce all experiments is available at https://github.com/successar/AttentionExplanation.\n</paper_a>\n\n<paper_b>\nAttention mechanisms play a central role in NLP systems, especially within recurrent neural network (RNN) models. Recently, there has been increasing interest in whether or not the intermediate representations offered by these modules may be used to explain the reasoning for a model's prediction, and consequently reach insights regarding the model's decision-making process. A recent paper claims that 'Attention is not Explanation' (Jain and Wallace, 2019). We challenge many of the assumptions underlying this work, arguing that such a claim depends on one's definition of explanation, and that testing it needs to take into account all elements of the model. We propose four alternative tests to determine when/whether attention can be used as explanation: a simple uniform-weights baseline; a variance calibration based on multiple random seed runs; a diagnostic framework using frozen weights from pretrained models; and an end-to-end adversarial attention training protocol. Each allows for meaningful interpretation of attention mechanisms in RNN models. We show that even when reliable adversarial distributions can be found, they don't perform well on the simple diagnostic, indicating that prior work does not disprove the usefulness of attention mechanisms for explainability.\n</paper_b>\n\nIdentify the main scientific conflict between Paper A and Paper B.\n\nConflict types:\n- contradictory_results: the studies report opposing findings for the same question.\n- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.\n- replication_failure: a later study cannot reproduce a result reported by an earlier study.\n- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions.\n- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.\n- outdated_information: a claim from an earlier paper is challenged by more recent evidence.\n\nReturn a JSON object with exactly these fields:\n- \"conflicting_claim\": one sentence stating the main claim on which the papers disagree.\n- \"conflict_type\": exactly one of: contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information\n- \"explanation\": two to four sentences explaining the disagreement."
+  },
+  "raw_response": "{\"conflicting_claim\":\"Standard attention weights do not provide meaningful explanations of NLP model predictions.\",\"conflict_type\":\"definition_scope_mismatch\",\"explanation\":\"Paper A concludes that attention is not explanatory because weights are often uncorrelated with gradient-based importance and because very different attention distributions can yield the same predictions. Paper B argues that this claim depends on how explanation is defined and on tests that do not evaluate attention in the context of the full model. Using alternative criteria, including a uniform-weights baseline, seed-variance calibration, frozen pretrained weights, and end-to-end adversarial training, Paper B finds that adversarial attentions fail a simple diagnostic and therefore that Paper A does not disprove attention's usefulness for explainability.\"}"
+}

@@ -1,0 +1,10 @@
+pair_id,strategy,model,Conflict type evaluation,Conflicting claim evaluation,Explanation quality evaluation
+attention,zero_shot,grok-4.7,Wrong (gold: methodological_disagreement),Correct,5
+attention,few_shot,grok-4.7,Correct,Correct,4
+attention,structured_comparison,grok-4.7,Correct,Correct,4
+debt,zero_shot,grok-4.7,Wrong (gold: methodological_disagreement),Correct,5
+debt,few_shot,grok-4.7,Wrong (gold: methodological_disagreement),Correct,5
+debt,structured_comparison,grok-4.7,Wrong (gold: methodological_disagreement),Correct,5
+poses,zero_shot,grok-4.7,Correct,Correct,5
+poses,few_shot,grok-4.7,Correct,Correct,5
+poses,structured_comparison,grok-4.7,Correct,Correct,5

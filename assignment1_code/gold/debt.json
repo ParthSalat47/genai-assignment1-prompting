@@ -1,0 +1,21 @@
+{
+  "pair_id": "pair2",
+  "domain": "economics (macroeconomics / public finance)",
+  "paper_a": {
+    "title": "Growth in a Time of Debt",
+    "authors": "Carmen M. Reinhart, Kenneth S. Rogoff",
+    "year": 2010,
+    "doi_or_url": "https://doi.org/10.3386/w15639"
+  },
+  "paper_b": {
+    "title": "Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff",
+    "authors": "Thomas Herndon, Michael Ash, Robert Pollin",
+    "year": 2014,
+    "doi_or_url": "https://doi.org/10.1093/cje/bet075"
+  },
+  "conflicting_claim": "Advanced economies with public debt above 90% of GDP experience sharply lower GDP growth (mean growth of -0.1% over 1946-2009), indicating a growth threshold at 90% debt/GDP",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section III, Figure 2 and Appendix Table 1: for 20 advanced economies over 1946-2009, there is no clear debt-growth link until public debt reaches 90% of GDP; above that, median growth is about 1 percentage point lower and mean growth almost 4 points lower, with mean real GDP growth of -0.1% in the >90% category.",
+  "evidence_b": "Section 3 (Replication), using RR's own working spreadsheet: 3.1 selective exclusion of available early post-war data for Australia, Canada and New Zealand; 3.2 a spreadsheet coding error that drops five countries (Australia, Austria, Belgium, Canada, Denmark) entirely; 3.4 one-number-per-country weighting that gives New Zealand's single year (1951, -7.6%) the same weight as 19 years of UK data. Section 3.5, Tables 3-4: correcting all three gives mean growth of 2.2% (not -0.1%) for debt/GDP above 90%. Sections 3.6-3.8 and Figures 1-2: growth above 90% is not dramatically different from growth at 60-90%, and no sharp threshold appears.",
+  "explanation": "Paper B reproduced Paper A's headline numbers from the authors' own spreadsheet and showed they depend on data exclusions, a coding error and an unusual weighting scheme. After correction, high-debt countries still grow somewhat more slowly, but the drop is modest and there is no 90% cliff. The claim that public debt above 90% of GDP consistently reduces growth therefore does not hold."
+}

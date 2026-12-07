@@ -1,0 +1,38 @@
+=== SYSTEM ===
+You are a careful scientific reviewer. You compare two research papers and identify the main point on which they disagree. Base your answer only on the texts you are given. Answer with a single JSON object and nothing else.
+
+=== USER ===
+Below are texts from two research papers, Paper A and Paper B.
+
+<paper_a>
+Humans and other animals express power through open, expansive postures, and they express powerlessness through closed, contractive postures. But can these postures actually cause power? The results of this study confirmed our prediction that posing in high-power nonverbal displays (as opposed to low-power nonverbal displays) would cause neuroendocrine and behavioral changes for both male and female participants: High-power posers experienced elevations in testosterone, decreases in cortisol, and increased feelings of power and tolerance for risk; low-power posers exhibited the opposite pattern. In short, posing in displays of power caused advantaged and adaptive psychological, physiological, and behavioral changes, and these findings suggest that embodiment extends beyond mere thinking and feeling, to physiology and subsequent behavioral choices. That a person can, by assuming two simple 1-min poses, embody power and instantly become more powerful has real-world, actionable implications.
+</paper_a>
+
+<paper_b>
+In a growing body of research, psychologists have studied how physical expression influences psychological processes (see Riskind & Gotay, 1982; Stepper & Strack, 1993, for early contributions to this literature). A recent strand of literature within this field has focused on how physical postures that express power and dominance (power poses) influence psychological and physiological processes, as well as decision making (e.g., Carney, Cuddy, & Yap, 2010; Cesario & McDonald, 2013; Yap, Wazlawek, Lucas, Cuddy, & Carney, 2013). Carney et al. found that power posing affected levels of hormones such as testosterone and cortisol, financial risk taking, and self-reported feelings of power in a sample of 42 participants (randomly assigned to hold poses suggesting either high or low power). We conducted a conceptual replication study with a similar methodology as that employed by Carney et al. but using a substantially larger sample (N = 200) and a design in which the experimenter was blind to condition. Our statistical power to detect an effect of the magnitude reported by Carney et al. was more than 95% (see the Supplemental Material available online). In addition to the three outcome measures that Carney et al. used, we also studied two more behavioral tasks (risk taking in the loss domain and willingness to compete).
+Consistent with the findings of Carney et al., our results showed a significant effect of power posing on self-reported feelings of power. However, we found no significant effect of power posing on hormonal levels or in any of the three behavioral tasks.
+</paper_b>
+
+Compare the two papers step by step before you decide on the conflict. Fill in the fields in this order:
+
+1. "paper_a_main_claim": the central finding of Paper A, in one sentence.
+2. "paper_a_evidence": the data, results or numbers Paper A gives for it.
+3. "paper_a_setup": Paper A's method, data, population, conditions and definitions.
+4. "paper_b_main_claim": the central finding of Paper B, in one sentence.
+5. "paper_b_evidence": the data, results or numbers Paper B gives for it.
+6. "paper_b_setup": Paper B's method, data, population, conditions and definitions.
+7. "same_question": do both papers address the same question under the same conditions? Note any difference in definitions, populations or conditions.
+8. "relationship_between_papers": does Paper B try to replicate, re-analyse or critique Paper A? Do the results point in opposite directions, or the same direction with different magnitudes?
+
+Then, using that comparison, give the final answer:
+- "conflicting_claim": one sentence stating the main claim on which the papers disagree.
+- "conflict_type": choose the single best-fitting type:
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study cannot reproduce a result reported by an earlier study.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+- "explanation": two to four sentences explaining the disagreement.
+
+Return one JSON object containing all of these fields.
